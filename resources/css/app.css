@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+/* ✅ Tailwind v4: dark variant works with .dark class */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+@source "../**/*.blade.php";
+@source "../**/*.jsx";
+
+/* == Design tokens (Tailwind v4) == */
+@theme {
+    --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+    /* Chrome mobile "Desktop site" typically exposes a ~980px CSS viewport.
+       Activate the actual desktop compositions at that width, rather than
+       leaving the 980px viewport in the tablet breakpoint between md and lg. */
+    --breakpoint-lg: 60rem;
+
+
+    --color-primary: #FAC638;
+    --color-background-light: #f8f8f5;
+    --color-background-dark: #1a170e;
+    --color-card-dark: #2a2416;
+    --color-warm-charcoal: #1f1c14;
+
+    --radius-default: 0.25rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --radius-3xl: 1.5rem;
+    --radius-4xl: 2rem;
+    --radius-full: 9999px;
+}
+
+@layer base {
+    body { font-family: var(--font-display); }
+}
+
+.hero-gradient {
+    background: radial-gradient(
+        circle at 80% 50%,
+        rgba(250, 198, 56, 0.15) 0%,
+        rgba(26, 23, 14, 0) 60%
+    );
+}
+
+.glass-nav {
+    background: rgba(26, 23, 14, 0.8);
+    backdrop-filter: blur(12px);
+}
+
+.inner-soft-shadow { box-shadow: inset 0 2px 20px 0 rgba(0,0,0,0.4); }
+.gold-glow { box-shadow: 0 0 25px -5px rgba(250,198,56,0.4); }
+.portrait-glow { box-shadow: 0 0 30px rgba(250,198,56,0.1); }
+
+.btn-primary-unified {
+    @apply bg-primary text-background-dark px-12 py-4 rounded-xl font-bold transition-all flex items-center justify-center gap-2 h-[60px];
+    box-shadow: 0 0 15px rgba(250, 198, 56, 0.2);
+}
+
+.btn-primary-unified:hover {
+    @apply brightness-105 scale-[1.01];
+    box-shadow: 0 0 20px rgba(250, 198, 56, 0.4);
+}
+
+.btn-primary-unified:active {
+    @apply scale-95 opacity-90;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+
+/* Shared header theme selector — light, dark, or system preference. */
+.arutyun-theme-switcher {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 3px;
+    padding: 4px;
+    border: 1px solid rgba(196,153,71,.48);
+    border-radius: 999px;
+    background: #262016;
+    color: #e9d9b9;
+}
+.arutyun-theme-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    font-size: 17px;
+    line-height: 1;
+    color: inherit;
+    transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+.arutyun-theme-option:hover { background: rgba(240,197,83,.14); }
+.arutyun-theme-option[aria-pressed="true"] {
+    background: #f0c453;
+    border-color: #f0c453;
+    color: #241b0c;
+}
+.arutyun-theme-option:focus-visible {
+    outline: 2px solid #e6b849;
+    outline-offset: 2px;
+}
+html.light .arutyun-theme-switcher {
+    background: #f7f0e2;
+    border-color: #aa8b5b;
+    color: #5d421d;
+}
+html.light .arutyun-theme-option:hover { background: #e7d7b8; }
+html.light .arutyun-theme-option[aria-pressed="true"] {
+    background: #76501b;
+    border-color: #76501b;
+    color: #fffaf0;
+}
+html.light body { background: #eae7e0; color: #26221c; }
+html.light .glass-nav { background: rgba(255,250,239,.96); border-color: #c8b89c; }
+html.light .glass-nav nav { border-color: #bca884; background: rgba(255,255,255,.65); }
+html.light .glass-nav nav a { color: #4d3921; }
+html.light .glass-nav nav a:hover,
+html.light .glass-nav nav a[aria-current="page"] { color: #76501b; background: #e9dcc5; }
+html.light .glass-nav button[aria-controls="mobile-site-navigation"] {
+    color: #76501b; border-color: #bca884; background: #f6ead5;
+}
+html.light #mobile-site-navigation { background: #fffaf0; border-color: #bca884; }
+@media (max-width: 400px) {
+    .arutyun-theme-switcher { gap: 1px; padding: 3px; }
+    .arutyun-theme-option { width: 25px; height: 25px; font-size: 15px; }
+}
+/* Numbers page — one coherent, higher-contrast daylight palette. */
+html.light .numbers-page {
+    --day-paper: #eae7e0;
+    --day-card: #faf6ec;
+    --day-border: #a68b61;
+    --day-ink: #25211b;
+    --day-muted: #4d463c;
+    --day-bronze: #76501b;
+    background: var(--day-paper) !important;
+    color: var(--day-ink) !important;
+}
+html.light .numbers-page header {
+    background: #faf6ec !important;
+    border-color: #b8a487 !important;
+}
+html.light .numbers-page h1,
+html.light .numbers-page h2,
+html.light .numbers-page h3,
+html.light .numbers-page .font-semibold:not([class*="text-[#"]) {
+    color: var(--day-ink);
+}
+html.light .numbers-page [class*="text-[#f8f4e9]"],
+html.light .numbers-page [class*="text-[#e0d9cc]"] { color: var(--day-ink) !important; }
+html.light .numbers-page [class*="text-[#f0c453]"],
+html.light .numbers-page [class*="text-[#d5ab4a]"],
+html.light .numbers-page [class*="text-[#f4c74c]"],
+html.light .numbers-page [class*="text-[#e9bd51]"] { color: var(--day-bronze) !important; }
+html.light .numbers-page [class*="text-[#a9a293]"],
+html.light .numbers-page [class*="text-[#bdb4a3]"],
+html.light .numbers-page [class*="text-[#bcb2a0]"],
+html.light .numbers-page [class*="text-[#aaa393]"],
+html.light .numbers-page [class*="text-[#8f887a]"],
+html.light .numbers-page [class*="text-[#e1d2af]"],
+html.light .numbers-page [class*="text-[#c8b894]"] { color: var(--day-muted) !important; }
+html.light .numbers-page [class*="border-[#d9b65c]"] { border-color: #b7a383 !important; }
+html.light .numbers-page [class*="border-[#"] { border-color: var(--day-border) !important; }
+html.light .numbers-page [class*="bg-[#201c14]"],
+html.light .numbers-page [class*="bg-[#241f16]"],
+html.light .numbers-page [class*="bg-[#1d1a13]"] {
+    background: var(--day-card) !important;
+}
+html.light .numbers-page input {
+    background: #fffdf7 !important;
+    color: var(--day-ink) !important;
+    border: 1.5px solid #92764f !important;
+}
+html.light .numbers-page input::placeholder { color: #615748 !important; }
+html.light .numbers-page input:focus-visible {
+    outline: 2px solid #83591c; outline-offset: 1px;
+}
+html.light .numbers-page .number-special-card {
+    background: linear-gradient(135deg, #fffaf0, #eee2cd) !important;
+    border: 1.5px solid #a98b5b !important;
+    box-shadow: 0 2px 0 rgba(67,48,24,.12), 0 5px 14px rgba(67,48,24,.09);
+}
+html.light .numbers-page .number-special-card__number {
+    color: #694411 !important; font-weight: 700;
+}
+html.light .numbers-page .number-special-card__title {
+    color: #2f2a23 !important; font-weight: 600;
+}
+html.light .numbers-page .number-catalog-card {
+    background: #fffaf0 !important;
+    border: 1.5px solid #a98b5b !important;
+    box-shadow: 0 2px 0 rgba(67,48,24,.08);
+}
+html.light .numbers-page .number-catalog-card .font-serif {
+    color: #694411 !important; font-weight: 700;
+}
+html.light .numbers-page .number-special-card:hover,
+html.light .numbers-page .number-special-card:focus-visible,
+html.light .numbers-page .number-catalog-card:hover,
+html.light .numbers-page .number-catalog-card:focus-visible {
+    background: #e8d3ab !important;
+    border-color: #6c4919 !important;
+    box-shadow: 0 6px 18px rgba(67,48,24,.18);
+}
+html.light .numbers-page .number-range-link {
+    background: #fffaf0 !important;
+    color: #563910 !important;
+    border: 1px solid #9d7c4b !important;
+    font-weight: 600;
+}
+html.light .numbers-page .number-range-link:hover,
+html.light .numbers-page .number-range-link:focus-visible {
+    background: #e9d6b2 !important;
+    border-color: #654416 !important;
+}
+html.light .numbers-page .number-range-link[class*="bg-[#f0c453]"] {
+    background: #6e4918 !important;
+    border-color: #6e4918 !important;
+    color: #ffffff !important;
+}
+html.light .numbers-page .number-clock-button {
+    background: #fffaf0 !important;
+    border: 1.5px solid #9f8051 !important;
+}
+html.light .numbers-page .number-clock-button:hover,
+html.light .numbers-page .number-clock-button:focus-visible {
+    background: #e9d6b2 !important;
+    border-color: #654416 !important;
+}
+html.light .numbers-page .numbers-cta {
+    background: #faf6ec !important;
+    border: 1.5px solid #a98b5b !important;
+    box-shadow: 0 3px 12px rgba(67,48,24,.07);
+}
+html.light .numbers-page .numbers-cta-button {
+    background: #6e4918 !important; color: #fff !important;
+}
+html.light .numbers-page .numbers-cta-button:hover,
+html.light .numbers-page .numbers-cta-button:focus-visible {
+    background: #4e310e !important;
+}
+html.light .numbers-page [class*="bg-[#f0c54e]"] { background: #b68b40 !important; }
+html.light .numbers-page [class*="text-[#19140b]"] { color: #241b10 !important; }
